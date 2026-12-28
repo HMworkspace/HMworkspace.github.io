@@ -66,6 +66,9 @@ let MODELS_FETCHED_THIS_SESSION = false;
 /* Hard floor for the single allowed retry (provider guard: no retry storms). */
 const MIN_RETRY_BACKOFF_MS = 20000;
 
+/* Observability: every request to the provider increments this counter. */
+let API_CALL_COUNT = 0;
+
 function modelsFromCache() {
   return (MODELS_CACHE.list || []).slice();
 }
@@ -83,6 +86,7 @@ async function fetchModels({ force = false } = {}) {
   if (modelsCacheFresh()) return modelsFromCache();
   if (MODELS_FETCHED_THIS_SESSION) return modelsFromCache();
   MODELS_FETCHED_THIS_SESSION = true;
+  API_CALL_COUNT++;
   const res = await fetch(apiBase() + '/models', { headers: apiHeaders() });
   if (!res.ok) throw classifyHttpError(res.status, await res.text().catch(() => ''));
   const json = await res.json();
@@ -226,6 +230,7 @@ async function streamOnce({ messages, model, onToken, signal, temperature, maxTo
 
   let res;
   try {
+    API_CALL_COUNT++;
     res = await fetch(apiBase() + '/chat/completions', {
       method: 'POST',
       headers: apiHeaders({ Accept: 'text/event-stream' }),
@@ -342,6 +347,7 @@ async function nonStreamOnce({ messages, model, signal, temperature, maxTokens, 
   const timeout = setTimeout(() => ctrl.abort(), 180000);
   let res;
   try {
+    API_CALL_COUNT++;
     res = await fetch(apiBase() + '/chat/completions', {
       method: 'POST',
       headers: apiHeaders(),

@@ -863,8 +863,15 @@ window.__SAC = {
   get state() { return STATE; },
   get settings() { return SETTINGS; },
   get streaming() { return STATE.streaming; },
+  get modelsFetchedThisSession() { return MODELS_FETCHED_THIS_SESSION; },
+  get apiCallCount() { return API_CALL_COUNT; },
+  get defaultApiKey() { return DEFAULT_API_KEY; },
+  get defaultModel() { return DEFAULT_MODEL; },
+  get exportPresets() { return EXPORT_PRESETS; },
+  EXPORT_PRESETS,
   renderMarkdown, extractArtifacts, stripAdminBanner, stripInvisible, withSeed,
-  renderCodeToImage, activeModel, findArtifact, currentVersion, chatToText, deriveTitle
+  renderCodeToImage, exportArtifactToBlob, activeModel, findArtifact, currentVersion,
+  chatToText, deriveTitle, fetchModels, modelsFromCache, applyLang, t
 };
 
 document.addEventListener('DOMContentLoaded', boot);
