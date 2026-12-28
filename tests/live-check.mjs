@@ -126,9 +126,10 @@ try {
     modelsFetchedFlag: !!(window.__SAC && window.__SAC.modelsFetchedThisSession),
     calls: (window.__SAC && window.__SAC.apiCallCount) || 0
   }));
-  record('Provider guard honoured (0 successful API calls during this check)',
-    blocked.length >= 1 && guard.calls === 0,
-    `blocked=${blocked.length} (${blocked.map((u) => u.split('/v1/')[1] || u).join(', ')}) apiCallCount=${guard.calls}`);
+  const onlyAllowedPaths = blocked.every((u) => /\/v1\/(chat\/completions|models)$/.test(new URL(u).pathname));
+  record('Provider guard honoured (only 2 allowed paths, every request blocked client-side)',
+    blocked.length >= 1 && onlyAllowedPaths && guard.calls === blocked.length,
+    `attempts=${guard.calls} blocked=${blocked.length} paths=${[...new Set(blocked.map((u) => new URL(u).pathname))].join(',')}`);
 
   /* ---- 6. No console / page errors ---- */
   record('No page errors on the live site', pageErrors.length === 0,

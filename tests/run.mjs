@@ -511,11 +511,13 @@ async function main() {
       }, { label: 'recovered after 503', timeout: 45000 }).catch(() => false);
       const elapsed = Date.now() - t0;
       const calls503 = mock.state.calls.length - callsBefore;
-      const modelSame = mock.state.calls.slice(-2).every(c => c.model === 'deepseek-v4-1-flash-uncensored');
+      const lastTwo = mock.state.calls.slice(-2);
+      const activeNow = await page.evaluate(() => window.__SAC.settings.customModel || window.__SAC.settings.model);
+      const modelSame = lastTwo.length === 2 && lastTwo[0].model === lastTwo[1].model && lastTwo[0].model === activeNow;
       const discipline = calls503 === 2 && elapsed >= 19500 && modelSame;
       record(10, 'Stop aborts · 403 no-retry · single 20s 503 retry', !!stopOk && noRetry403 && !!recovered && discipline,
-        `stop=${stopOk} 403calls=${calls403} toast403="${(toast403 || '').replace(/\n/g, ' ').slice(0, 28)}" `
-        + `503calls=${calls503} waited=${Math.round(elapsed / 1000)}s sameModel=${modelSame} toast="${(toastSeen || '').replace(/\n/g, ' ').slice(0, 32)}"`);
+        `stop=${stopOk} 403calls=${calls403} toast403="${(toast403 || '').replace(/\n/g, ' ').slice(0, 60)}" `
+        + `503calls=${calls503} waited=${Math.round(elapsed / 1000)}s sameModel=${modelSame} (${lastTwo.map(c => c.model).join(' = ')}) toast="${(toastSeen || '').replace(/\n/g, ' ').slice(0, 40)}"`);
     }
 
     /* ---------------- T11 (extra) ---------------- */

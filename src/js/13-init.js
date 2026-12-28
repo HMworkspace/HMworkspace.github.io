@@ -794,6 +794,24 @@ function updateLangToggle() {
   document.documentElement.lang = SETTINGS.lang === 'si' ? 'si' : 'en';
 }
 
+const COMPOSER_PH = {
+  si: { long: 'පණිවිඩයක් ටයිප් කරන්න... (සිංහල ටයිප් කරන්න)', short: 'පණිවිඩයක් ලියන්න...' },
+  en: { long: 'Type a message...', short: 'Message...' }
+};
+
+function composerPlaceholder() {
+  const lang = SETTINGS.lang === 'en' ? 'en' : 'si';
+  const narrow = typeof window !== 'undefined' && window.innerWidth <= 460;
+  return COMPOSER_PH[lang][narrow ? 'short' : 'long'];
+}
+
+function refreshComposerPlaceholder() {
+  const input = $('#composerInput');
+  if (!input) return;
+  input.placeholder = composerPlaceholder();
+  input.removeAttribute('data-i18n-placeholder');
+}
+
 function wireLang() {
   const btn = $('#langToggle');
   if (!btn) return;
@@ -801,6 +819,12 @@ function wireLang() {
     setLang(SETTINGS.lang === 'en' ? 'si' : 'en');
     updateLangToggle();
     updateChatHeader();
+    refreshComposerPlaceholder();
+  });
+  let rt = null;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(refreshComposerPlaceholder, 150);
   });
 }
 
@@ -824,6 +848,7 @@ async function boot() {
   renderComposerState();
   startI18n();
   updateLangToggle();
+  refreshComposerPlaceholder();
   if (isMobile()) {
     const hasChats = STATE.chats.length > 0;
     document.getElementById('app').classList.toggle('chat-open', false);
