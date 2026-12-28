@@ -1,0 +1,25 @@
+{
+  "name": "සිංහල AI චැට්",
+  "short_name": "සිංහල AI",
+  "description": "සිංහල-පළමු AI චැට් යෙදුම — යථාර්ථවාදී රූප, කේත, කැන්වස් ස්ටුඩියෝ සහ ගැලරිය සමඟ.",
+  "lang": "si",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b141a",
+  "theme_color": "#00a884",
+  "categories": ["productivity", "utilities", "graphics"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "නව චැට්", "short_name": "නව", "url": "./?new=1", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ගැලරිය", "short_name": "ගැලරිය", "url": "./?view=gallery", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

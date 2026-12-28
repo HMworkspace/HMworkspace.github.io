@@ -1,0 +1,36 @@
+{
+  "name": "hmworkspace.github.io",
+  "version": "1.0.0",
+  "description": "",
+  "main": "sw.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HMworkspace/HMworkspace.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/HMworkspace/HMworkspace.github.io/issues"
+  },
+  "homepage": "https://github.com/HMworkspace/HMworkspace.github.io#readme",
+  "dependencies": {
+    "@fontsource/noto-sans-sinhala": "^6.0.0",
+    "@sparticuz/chromium": "^123.0.1",
+    "codemirror": "^5.65.16",
+    "dompurify": "^3.0.11",
+    "esbuild": "^0.21.5",
+    "fake-indexeddb": "^5.0.2",
+    "highlight.js": "^11.9.0",
+    "jsdom": "^24.1.3",
+    "katex": "^0.16.9",
+    "marked": "^9.1.6",
+    "puppeteer-core": "^22.15.0"
+  }
+}

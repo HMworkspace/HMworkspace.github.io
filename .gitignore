@@ -1,0 +1,4 @@
+node_modules/
+package-lock.json
+tests/last-failure.png
+.DS_Store
