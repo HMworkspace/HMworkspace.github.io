@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 640">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04060f"/>
+      <stop offset="0.45" stop-color="#0d1b3a"/>
+      <stop offset="0.8" stop-color="#1d3b53"/>
+      <stop offset="1" stop-color="#0a1a14"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fffbe8"/>
+      <stop offset="0.62" stop-color="#f4ecd0"/>
+      <stop offset="1" stop-color="#f4ecd0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="4" seed="74" result="t"/>
+      <feDisplacementMap in="SourceGraphic" in2="t" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="2.2"/>
+    </filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0d0b"/><stop offset="0.45" stop-color="#25332c"/><stop offset="1" stop-color="#070a09"/>
+    </linearGradient>
+    <radialGradient id="fire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a"/><stop offset="0.4" stop-color="#ff8e2b" stop-opacity="0.85"/><stop offset="1" stop-color="#ff5e00" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="640" fill="url(#sky)"/>
+  <g opacity="0.9">
+    <circle cx="812" cy="128" r="120" fill="url(#moon)" filter="url(#glow)"/>
+    <circle cx="812" cy="128" r="46" fill="#fffdf0"/>
+    <circle cx="796" cy="118" r="7" fill="#e8e0c2" opacity="0.6"/>
+    <circle cx="826" cy="140" r="5" fill="#e8e0c2" opacity="0.5"/>
+  </g>
+  <g fill="#cfe6ff" opacity="0.85">
+    <circle cx="120" cy="70" r="1.7"/><circle cx="260" cy="40" r="1.3"/><circle cx="410" cy="88" r="1.5"/>
+    <circle cx="560" cy="52" r="1.2"/><circle cx="700" cy="30" r="1.6"/><circle cx="930" cy="60" r="1.4"/>
+    <circle cx="180" cy="150" r="1.1"/><circle cx="640" cy="150" r="1.2"/><circle cx="480" cy="20" r="1"/>
+  </g>
+  <g filter="url(#fog)" opacity="0.55">
+    <ellipse cx="512" cy="470" rx="640" ry="96" fill="#7fb4a8" opacity="0.35"/>
+    <ellipse cx="300" cy="392" rx="360" ry="60" fill="#9fd3c7" opacity="0.22"/>
+  </g>
+  <g filter="url(#fog)">
+    <rect x="70" y="140" width="34" height="420" rx="14" fill="url(#trunk)"/>
+    <rect x="250" y="90" width="26" height="470" rx="12" fill="url(#trunk)"/>
+    <rect x="700" y="120" width="30" height="440" rx="13" fill="url(#trunk)"/>
+    <rect x="880" y="170" width="40" height="390" rx="16" fill="url(#trunk)"/>
+  </g>
+  <path d="M0 470c120-26 240-8 340 10 120 22 260 26 420-6 90-18 180-24 264-8v174H0z" fill="#08130f"/>
+  <path d="M0 552c160-30 300-10 460 12 150 20 340 18 564-14v90H0z" fill="#050b08"/>
+  <g>
+    <circle cx="512" cy="520" r="110" fill="url(#fire)" opacity="0.5"/>
+    <path d="M512 560c-20-24-14-40 0-58 14 18 20 34 0 58z" fill="#ffcf7a" opacity="0.95"/>
+  </g>
+  <rect width="1024" height="640" fill="none" stroke="#000" stroke-width="40" opacity="0.35"/>
+</svg>

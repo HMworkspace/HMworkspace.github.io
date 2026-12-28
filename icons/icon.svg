@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="සිංහල AI චැට්">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a26"/>
+      <stop offset="1" stop-color="#0b141a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#00e0b3" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#00a884" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#005c4b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bubble" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d6fff4"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="1" stop-color="#ffb300"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="256" cy="232" r="190" fill="url(#glow)"/>
+  <g filter="url(#soft)" opacity="0.55">
+    <circle cx="256" cy="238" r="120" fill="#00ffc8" opacity="0.35"/>
+  </g>
+  <path d="M256 118c-71 0-128 50-128 112 0 34 17 64 45 84l-13 50 55-27c13 3 27 5 41 5 71 0 128-50 128-112S327 118 256 118z" fill="url(#bubble)"/>
+  <circle cx="203" cy="231" r="15" fill="#00a884"/>
+  <circle cx="256" cy="231" r="15" fill="#00a884"/>
+  <circle cx="309" cy="231" r="15" fill="#00a884"/>
+  <g fill="url(#gold)">
+    <path d="M362 128l9 26 26 9-26 9-9 26-9-26-26-9 26-9z"/>
+    <path d="M318 96l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" opacity="0.9"/>
+  </g>
+  <path d="M120 380c30 18 78 30 136 30s106-12 136-30" stroke="#00a884" stroke-width="0" fill="none"/>
+</svg>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;background:#0a0d12;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<script>
+/* Canvas2D · T3 painting — deterministic (SEED) and resolution independent */
+const SEED = 246813;
+let _s = SEED >>> 0 || 1;
+function rnd() { _s ^= _s << 13; _s >>>= 0; _s ^= _s >> 17; _s ^= _s << 5; _s >>>= 0; return _s / 4294967296; }
+function rng(a, b) { return a + rnd() * (b - a); }
+
+const W = Math.max(2, window.innerWidth || 2048);
+const H = Math.max(2, window.innerHeight || 1152);
+const cv = document.createElement('canvas');
+cv.width = W; cv.height = H;
+document.body.appendChild(cv);
+const ctx = cv.getContext('2d');
+
+/* ---- sky: dusk gradient + sun glow ---- */
+const sky = ctx.createLinearGradient(0, 0, 0, H);
+sky.addColorStop(0, '#0b1026');
+sky.addColorStop(0.42, '#2c2a4d');
+sky.addColorStop(0.66, '#7a4a63');
+sky.addColorStop(0.82, '#d98a5f');
+sky.addColorStop(1, '#f6cf9b');
+ctx.fillStyle = sky;
+ctx.fillRect(0, 0, W, H);
+
+const sunX = W * rng(0.58, 0.72);
+const sunY = H * rng(0.52, 0.60);
+const glow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, Math.max(W, H) * 0.42);
+glow.addColorStop(0, 'rgba(255,236,196,0.95)');
+glow.addColorStop(0.18, 'rgba(255,196,132,0.55)');
+glow.addColorStop(0.45, 'rgba(226,124,96,0.22)');
+glow.addColorStop(1, 'rgba(60,32,54,0)');
+ctx.fillStyle = glow;
+ctx.fillRect(0, 0, W, H);
+
+/* ---- distant mountain ranges with atmospheric perspective ---- */
+function ridge(baseY, amp, color, seedShift, detail) {
+  const rr = (function () { let s = (SEED + seedShift) >>> 0 || 7; return function () { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; })();
+  const pts = [];
+  for (let x = 0; x <= W + 1; x += Math.max(2, Math.round(W / 160))) {
+    const n = Math.sin((x / W) * detail * 6.283 + rr() * 0.6) * 0.5 + Math.sin((x / W) * detail * 2.1 + 1.7) * 0.35;
+    pts.push([x, baseY - amp * (0.5 + n * 0.5) - rr() * amp * 0.18]);
+  }
+  ctx.beginPath();
+  ctx.moveTo(0, H);
+  pts.forEach(([x, y]) => ctx.lineTo(x, y));
+  ctx.lineTo(W, H);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  return pts;
+}
+ridge(H * 0.72, H * 0.16, 'rgba(74,74,102,0.92)', 11, 1.4);
+ridge(H * 0.78, H * 0.13, 'rgba(58,54,80,0.95)', 23, 2.1);
+ridge(H * 0.84, H * 0.10, 'rgba(40,36,58,0.97)', 37, 3.0);
+
+/* ---- water: mirrored warm band + ripples ---- */
+const waterY = H * 0.845;
+const water = ctx.createLinearGradient(0, waterY, 0, H);
+water.addColorStop(0, 'rgba(247,196,142,0.92)');
+water.addColorStop(0.35, 'rgba(178,116,104,0.92)');
+water.addColorStop(1, 'rgba(28,26,44,0.98)');
+ctx.fillStyle = water;
+ctx.fillRect(0, waterY, W, H - waterY);
+
+for (let i = 0; i < 220; i++) {
+  const y = waterY + Math.pow(rnd(), 1.6) * (H - waterY);
+  const len = rng(W * 0.01, W * 0.09) * (0.4 + (y - waterY) / (H - waterY));
+  const x = rnd() * W;
+  ctx.strokeStyle = 'rgba(255,232,198,' + (0.04 + rnd() * 0.16) * (1 - (y - waterY) / (H - waterY)) + ')';
+  ctx.lineWidth = Math.max(1, H / 900);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + len, y + rng(-1.5, 1.5));
+  ctx.stroke();
+}
+
+/* sun reflection column */
+const refl = ctx.createLinearGradient(sunX, waterY, sunX, H);
+refl.addColorStop(0, 'rgba(255,214,158,0.55)');
+refl.addColorStop(1, 'rgba(255,214,158,0)');
+ctx.save();
+ctx.globalCompositeOperation = 'lighter';
+ctx.fillStyle = refl;
+ctx.beginPath();
+ctx.moveTo(sunX - W * 0.06, waterY);
+ctx.lineTo(sunX + W * 0.06, waterY);
+ctx.lineTo(sunX + W * 0.14, H);
+ctx.lineTo(sunX - W * 0.14, H);
+ctx.closePath();
+ctx.fill();
+ctx.restore();
+
+/* ---- foreground silhouettes ---- */
+ctx.fillStyle = 'rgba(14,16,26,0.98)';
+ctx.beginPath();
+ctx.moveTo(0, H);
+ctx.lineTo(0, H * 0.93);
+for (let x = 0; x <= W; x += W / 40) {
+  ctx.lineTo(x, H * 0.93 - Math.sin(x / W * 9 + 2.2) * H * 0.015 - rng(0, H * 0.008));
+}
+ctx.lineTo(W, H);
+ctx.closePath();
+ctx.fill();
+
+/* ---- film grain + vignette (photographic finish) ---- */
+const grain = ctx.createImageData(W, H);
+const gd = grain.data;
+for (let i = 0; i < gd.length; i += 4) {
+  const v = 118 + (rnd() * 72 - 36);
+  gd[i] = gd[i + 1] = gd[i + 2] = v;
+  gd[i + 3] = 16;
+}
+ctx.putImageData(grain, 0, 0);
+
+const vig = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.25, W / 2, H / 2, Math.max(W, H) * 0.78);
+vig.addColorStop(0, 'rgba(0,0,0,0)');
+vig.addColorStop(1, 'rgba(0,0,0,0.55)');
+ctx.fillStyle = vig;
+ctx.fillRect(0, 0, W, H);
+
+/* subtitle-free signature */
+ctx.fillStyle = 'rgba(255,240,220,0.35)';
+ctx.font = Math.round(H * 0.016) + 'px sans-serif';
+ctx.fillText('seed ' + SEED + ' · ' + W + '×' + H, Math.round(W * 0.02), Math.round(H * 0.965));
+
+if (window.__artifactReady) window.__artifactReady();
+</script>
+</body>
+</html>

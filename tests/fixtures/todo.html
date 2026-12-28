@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>කාර්ය ලැයිස්තුව</title>
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,sans-serif;background:#0b141a;color:#e9edef;display:grid;place-items:center;min-height:100vh;padding:18px}
+  .card{width:min(440px,100%);background:#111b21;border:1px solid #202c33;border-radius:16px;padding:18px}
+  h1{margin:0 0 4px;font-size:1.2rem}
+  p.sub{margin:0 0 14px;color:#8696a0;font-size:.8rem}
+  form{display:flex;gap:8px}
+  input{flex:1;background:#202c33;border:1px solid #2a3942;border-radius:10px;padding:10px 12px;color:inherit;outline:0}
+  input:focus{border-color:#00a884}
+  button{background:#00a884;color:#0b141a;border:0;border-radius:10px;padding:10px 14px;font-weight:700}
+  ul{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  li{display:flex;align-items:center;gap:10px;background:#202c33;border-radius:10px;padding:9px 11px;font-size:.9rem}
+  li.done span{text-decoration:line-through;color:#8696a0}
+  li span{flex:1}
+  .del{background:transparent;color:#ff9b8f;padding:2px 6px}
+  .empty{color:#8696a0;font-size:.82rem;text-align:center;padding:12px}
+  footer{margin-top:12px;font-size:.72rem;color:#8696a0;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>මගේ කාර්ය ලැයිස්තුව</h1>
+  <p class="sub">එකතු කරන්න, ඉවත් කරන්න — localStorage එකේ සුරැකේ</p>
+  <form id="f"><input id="t" placeholder="නව කාර්යයක්..." autocomplete="off"><button>එකතු</button></form>
+  <ul id="list"></ul>
+  <div class="empty" id="empty">තවම කාර්ය නැත</div>
+  <footer><span id="count">0</span><button id="clear" class="del">සියල්ල මකන්න</button></footer>
+</div>
+<script>
+const KEY = 'todo-demo';
+let items = [];
+try { items = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { items = []; }
+const list = document.getElementById('list');
+const empty = document.getElementById('empty');
+function render(){
+  list.innerHTML = '';
+  items.forEach((it, i) => {
+    const li = document.createElement('li');
+    if (it.done) li.className = 'done';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = !!it.done;
+    cb.onchange = () => { items[i].done = cb.checked; save(); render(); };
+    const sp = document.createElement('span'); sp.textContent = it.text;
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = '✕';
+    del.onclick = () => { items.splice(i,1); save(); render(); };
+    li.append(cb, sp, del);
+    list.appendChild(li);
+  });
+  empty.style.display = items.length ? 'none' : 'block';
+  document.getElementById('count').textContent = items.length + ' කාර්ය';
+  try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} }
+document.getElementById('f').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = document.getElementById('t').value.trim();
+  if (!v) return;
+  items.push({ text: v, done: false });
+  document.getElementById('t').value = '';
+  save(); render();
+});
+document.getElementById('clear').onclick = () => { items = []; save(); render(); };
+render();
+console.log('todo ready', items.length);
+</script>
+</body>
+</html>
