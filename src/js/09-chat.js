@@ -29,8 +29,8 @@ function renderComposerState() {
     if (chat && document.activeElement !== input && !input.value) input.value = chat.draft || '';
     autoGrow(input);
     input.placeholder = STATE.replyTo
-      ? 'පිළිතුරු දෙමින්...'
-      : 'පණිවිඩයක් ටයිප් කරන්න... (සිංහල ටයිප් කරන්න)';
+      ? (SETTINGS.lang === 'en' ? 'Replying…' : 'පිළිතුරු දෙමින්...')
+      : composerPlaceholder();
   }
   if (send) {
     send.classList.toggle('stop', !!streamingNow);

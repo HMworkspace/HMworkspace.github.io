@@ -224,7 +224,7 @@ function dataPaneHtml() {
       චැට්: <b>${count}</b><br>
       රූප (ගැලරිය): <b>${STATE.gallery.length}</b><br>
       පණිවිඩ: <b>${STATE.chats.reduce((n, c) => n + c.messages.length, 0)}</b><br>
-      ගබඩාව: <b>${(await0())}</b>
+      ගබඩාව: <b>${storageEngineLabel()}</b>
     </div>
   </div>
   <div class="field">
@@ -247,7 +247,7 @@ function dataPaneHtml() {
   </div>`;
 }
 
-function await0() { return 'IndexedDB'; }
+function storageEngineLabel() { return 'IndexedDB'; }
 
 /* ---------------- Wiring ---------------- */
 function wireSettingsPane(which, close) {
