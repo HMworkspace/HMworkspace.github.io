@@ -487,8 +487,9 @@ async function main() {
       const callsBefore403 = mock.state.calls.length;
       await sendMessage(page, 'මෙය 403 පරීක්ෂාවකි');
       const toast403 = await waitFor(page, () => {
-        const t = document.querySelector('#toasts');
-        return t && /ප්‍රවේශය|අවහිර/.test(t.innerText) ? t.innerText.slice(0, 90) : null;
+        const nodes = Array.from(document.querySelectorAll('#toasts .toast'));
+        const hit = nodes.map((n) => n.innerText).find((s) => /ප්‍රවේශය|අවහිර/.test(s));
+        return hit ? hit.replace(/\n/g, ' ').slice(0, 110) : null;
       }, { label: '403 toast', timeout: 12000 }).catch(() => null);
       await sleep(4000); // well beyond any "instant retry" window
       const calls403 = mock.state.calls.length - callsBefore403;
